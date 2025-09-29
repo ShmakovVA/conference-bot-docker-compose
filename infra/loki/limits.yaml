@@ -1,0 +1,8 @@
+ingestion_rate_mb: 32
+ingestion_burst_size_mb: 64
+max_line_size_bytes: 262144  # 256KB
+max_entries_limit_per_query: 10000
+max_global_streams_per_user: 10000
+max_chunks_per_query: 2000000
+max_query_series: 500
+max_query_lookback: 768h 

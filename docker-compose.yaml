@@ -11,7 +11,7 @@ services:
       - .env
     volumes:
       - ./conference-bot-google-meet/app:/app
-      - ./conference-bot-google-meet/data/recordings:/app/data/recordings
+      - data_recordings:/app/data/recordings
 
   conference-bot-transcriber:
     build: ./conference-bot-transcriber
@@ -21,8 +21,8 @@ services:
     networks:
       - conference_bot
     volumes:
-      - ./conference-bot-transcriber/data/recordings:/app/data/recordings
-      - ./conference-bot-transcriber/transcriber:/transcriber
+      - data_recordings:/app/data/recordings
+      - ./conference-bot-transcriber/app:/app
 
   conference-bot-scheduler-api:
     build: ./conference-bot-scheduler
@@ -35,9 +35,9 @@ services:
     depends_on:
       - conference-bot-scheduler-db
     volumes:
-#      - ./conference-bot-scheduler/app:/app
-      - ./conference-bot-scheduler/client_secret.json:/app/client_secret.json:ro
-      - ./conference-bot-scheduler/token.json:/app/token.json
+      - ./conference-bot-scheduler/app:/app
+      - ./client_secret.json:/app/client_secret.json:ro
+      - ./token.json:/app/token.json
 
   conference-bot-scheduler-db:
     image: postgres:16-alpine
@@ -92,6 +92,7 @@ volumes:
   conference_bot_scheduler_data:
   nats_data:
   minio_data:
+  data_recordings:
 
 networks:
   conference_bot:
